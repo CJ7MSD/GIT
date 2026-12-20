@@ -1,0 +1,30 @@
+Copy everything between the two lines and paste it into your AI app
+(Claude Code, Codex, Antigravity, Gemini CLI, OpenCode, Cursor, or a free local model through Ollama) in a new session.
+------------------------------------------------------------
+Install the free "Minecraft Animation" skill for me. It makes cinematic 30-second Minecraft-style animated short films entirely in code on my computer: a story with no dialogue, blocky characters that act with their faces, film lighting, a moving camera, and the music and every sound effect made in code, timed to the picture. It runs on my computer for free. It works in any AI app that can run commands on my computer (Claude Code, Codex, Antigravity, Gemini CLI, OpenCode, Cursor, or a free local model through Ollama), so install it for the app you are.
+
+1. FIND IT. I downloaded it from Skool / Google Drive. Look in my Downloads folder first, then my Desktop, for anything named like "minecraft-animation-skill" (a .zip or a folder). If it's a zip, unzip it into a new temporary folder. Find the folder minecraft-animation whose SKILL.md starts with "name: minecraft-animation". If you can't find it, ask me where it is.
+
+2. INSTALL IT for the app you are. Run  node "<that folder>/scripts/mc.mjs" install --app <app>  with <app> = claude if you are Claude Code (also when it was started with "ollama launch claude"), codex if you are Codex (CLI, IDE or the Codex app; also "ollama launch codex"), antigravity for Antigravity, gemini for Gemini CLI, opencode for OpenCode (also "ollama launch opencode"), cursor for Cursor. Any other app: agents. It copies the skill into your skills folder, moves an old copy (if there is one) to ~/skill-backups, and prints where it put it. If node isn't installed yet, do step 3's MISSING part first. On Windows put paths in quotes and use $HOME instead of ~ in PowerShell.
+
+3. SET IT UP: run  node "<the folder it printed>/scripts/mc.mjs" setup  and keep going until it prints "All set". It makes its own private Python in ~/.minecraft-animation and downloads the free tools it draws with (three.js and a headless Chrome that never touches my own browser), about 300 MB the first time, so it needs the internet: if your sandbox blocks the internet (Codex does by default), ask me to approve running setup with network access. If it says something is MISSING (ffmpeg, Node or Python), tell me the one command it prints (Windows: winget install Gyan.FFmpeg OpenJS.NodeJS.LTS Python.Python.3.12, Mac: brew install ffmpeg node python@3.12) and run it only after I say yes. Blender is optional (only for the Blender engine). On Windows, open a new terminal after installing, then run setup again.
+
+4. TEST IT: run  node "<the folder it printed>/scripts/mc.mjs" selftest  (about a minute). It draws real test frames with my graphics card, so if you run commands in a sandbox (Codex does), run it with permission to run outside the sandbox. It should print SELFTEST OK. If a step fails on my computer, read the error, fix it and run it again. Run one heavy job at a time (setup, selftest, renders) so my computer stays usable.
+
+5. TELL ME in plain words what you installed and where. Then tell me to start a NEW session so the skill loads (in Gemini CLI, /skills reload also works), and to say:
+"make me a 30-second Minecraft animation: <my idea in one sentence>"
+or, to see it work first:
+"make me a 30-second Minecraft demo"
+
+Rules: don't change anything outside your skills folder, ~/skill-backups and ~/.minecraft-animation (except installing the free tools step 3 needs, after I say yes). Never post, send, publish or upload anything during setup.
+------------------------------------------------------------
+
+Where to paste it
+- Claude Code (in the terminal, or the Code tab of the Claude app): start a new session, paste, press Enter.
+- Codex (CLI, VS Code, or the Codex app): start a new chat, paste. Approve network access for setup, and running outside the sandbox for the test (it needs your graphics card).
+- Antigravity (app or CLI): open the agent chat, paste.
+- Gemini CLI: paste, then type /skills reload when it's done.
+- OpenCode or Cursor: paste into the agent chat.
+- Ollama (free local models): in a terminal run  ollama launch claude  (or  ollama launch codex  /  ollama launch opencode), then paste. Use a big model that can use tools and a context of 64k or more: writing a whole animated film in code is a long job, small local models get lost.
+Say yes when it asks to install things (ffmpeg, Python): those are the tools it works with. When it's done, start a BRAND NEW session: the skill only loads in a new session.
+Phone only? Not for this one: it draws a 3D film, which needs a real computer's graphics card.
